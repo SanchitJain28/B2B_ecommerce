@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "quote-cart": {
+      "type": "quote-cart",
+      "settings": {}
+    },
+    "customer_stories_QMXiG9": {
+      "type": "customer-stories",
+      "blocks": {
+        "story_YDfPTx": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/13.png",
+            "company_name": "Precision Manufacturing Solutions",
+            "testimonial_text": "<p>We replaced 12 aging AC motors with your 3-phase IE4 efficiency models. Energy consumption dropped 23% in the first quarter. The VFD integration was seamless with our existing Allen-Bradley PLCs. Lead time was exactly as quoted—critical for our production schedule.</p>",
+            "testimonial_author": "James Chen",
+            "testimonial_role": "Maintenance Director, Precision Manufacturing Solutions"
+          }
+        },
+        "story_GY63Bj": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/18.png",
+            "company_name": "AutoTech Assembly",
+            "testimonial_text": "<p>Your pneumatic cylinders handle 200,000+ cycles without failure. We spec'd ISO 15552 compliance for our automotive line—delivery included full certs and CAD models that dropped right into SolidWorks. The FRL units maintain ±0.5 bar pressure regulation even at max throughput.</p>",
+            "testimonial_author": "Sarah Mitchell",
+            "testimonial_role": "Automation Engineer, AutoTech Assembly"
+          }
+        },
+        "story_biJCBD": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/5.png",
+            "company_name": "Global Packaging Systems",
+            "testimonial_text": "<p>Deployed 8 Siemens S7-1200 PLCs and HMI panels from your catalog. Technical support walked us through EtherNet/IP configuration. MOQ flexibility let us order exact quantities for our pilot line. System uptime increased from 87% to 99.2% after migration.</p>",
+            "testimonial_author": "Marcus Rodriguez",
+            "testimonial_role": "Controls Specialist, Global Packaging Systems"
+          }
+        },
+        "story_QeaXRC": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/10.png",
+            "company_name": "HeavyDuty Conveyors Inc",
+            "testimonial_text": "<p>Stocked our maintenance crib with SKF bearings and timing belts from your tier pricing. The 10+ unit discount saved us $4,800 on the initial order. All bearings came with ABEC ratings and installation specs—our techs replaced 6 failed units in under 3 hours total.</p>",
+            "testimonial_author": "Linda Kowalski",
+            "testimonial_role": "Plant Manager, HeavyDuty Conveyors Inc"
+          }
+        },
+        "story_jK4eNe": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4.png",
+            "company_name": "ChemPro Processing",
+            "testimonial_text": "<p>Your centrifugal pumps handle corrosive chemicals at 150°C without degradation. ANSI B73.1 compliance was documented with material certs and pressure test reports. We needed 316 stainless wetted parts—quote turnaround was 4 hours, delivery in 10 days. No leaks after 8 months continuous operation.</p>",
+            "testimonial_author": "Dr. Rajesh Patel",
+            "testimonial_role": "Process Engineer, ChemPro Processing"
+          }
+        }
+      },
+      "block_order": [
+        "story_YDfPTx",
+        "story_GY63Bj",
+        "story_biJCBD",
+        "story_QeaXRC",
+        "story_jK4eNe"
+      ],
+      "name": "Customer Stories",
+      "settings": {
+        "heading": "Our customer stories",
+        "cta_text": "See all case studies",
+        "cta_url": "",
+        "section_padding_top": 80,
+        "section_padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "quote-cart",
+    "customer_stories_QMXiG9"
+  ]
+}

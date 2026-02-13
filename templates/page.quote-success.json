@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "quote-success": {
+      "type": "quote-success",
+      "settings": {}
+    }
+  },
+  "order": ["quote-success"]
+}

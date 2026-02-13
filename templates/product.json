@@ -1,0 +1,211 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "vendor": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity_selector": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": true
+          }
+        },
+        "custom_help_section_itzC6Q": {
+          "type": "custom_help_section",
+          "settings": {
+            "help_title": "Need technical assistance?",
+            "help_description": "Our industrial specialists will help you select the right components for your application",
+            "show_avatars": true,
+            "show_chat": true,
+            "chat_link": "",
+            "show_phone": true,
+            "phone_number": "+1 (555) 123-4567",
+            "show_more": true,
+            "more_link": "/pages/contact"
+          }
+        },
+        "custom_promo_section_wNnf6r": {
+          "type": "custom_promo_section",
+          "settings": {
+            "promo_title": "Volume pricing available",
+            "promo_subtitle": "Request a quote for bulk orders",
+            "show_cta": true,
+            "cta_text": "Get volume quote",
+            "cta_link": "/pages/request-quote",
+            "promo_image": "shopify://shop_images/4.png"
+          }
+        },
+        "related_products_tRhJMJ": {
+          "type": "related_products",
+          "settings": {
+            "heading": "Frequently Bought Together"
+          }
+        }
+      },
+      "block_order": [
+        "vendor",
+        "title",
+        "price",
+        "variant_picker",
+        "quantity_selector",
+        "buy_buttons",
+        "custom_help_section_itzC6Q",
+        "custom_promo_section_wNnf6r",
+        "related_products_tRhJMJ"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "gallery_layout": "stacked",
+        "mobile_thumbnails": "hide",
+        "media_position": "left",
+        "image_zoom": "lightbox",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 12
+      }
+    },
+    "product_specs_tabs_m4hBHM": {
+      "type": "product-specs-tabs",
+      "name": "Product Specs Tabs",
+      "settings": {
+        "show_specifications": true,
+        "show_description": true,
+        "show_questions": true
+      }
+    },
+    "customer_stories_LkinPH": {
+      "type": "customer-stories",
+      "blocks": {
+        "story_YDfPTx": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/13.png",
+            "company_name": "Precision Manufacturing Solutions",
+            "testimonial_text": "<p>We replaced 12 aging AC motors with your 3-phase IE4 efficiency models. Energy consumption dropped 23% in the first quarter. The VFD integration was seamless with our existing Allen-Bradley PLCs. Lead time was exactly as quoted—critical for our production schedule.</p>",
+            "testimonial_author": "James Chen",
+            "testimonial_role": "Maintenance Director, Precision Manufacturing Solutions"
+          }
+        },
+        "story_GY63Bj": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/18.png",
+            "company_name": "AutoTech Assembly",
+            "testimonial_text": "<p>Your pneumatic cylinders handle 200,000+ cycles without failure. We spec'd ISO 15552 compliance for our automotive line—delivery included full certs and CAD models that dropped right into SolidWorks. The FRL units maintain ±0.5 bar pressure regulation even at max throughput.</p>",
+            "testimonial_author": "Sarah Mitchell",
+            "testimonial_role": "Automation Engineer, AutoTech Assembly"
+          }
+        },
+        "story_biJCBD": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/5.png",
+            "company_name": "Global Packaging Systems",
+            "testimonial_text": "<p>Deployed 8 Siemens S7-1200 PLCs and HMI panels from your catalog. Technical support walked us through EtherNet/IP configuration. MOQ flexibility let us order exact quantities for our pilot line. System uptime increased from 87% to 99.2% after migration.</p>",
+            "testimonial_author": "Marcus Rodriguez",
+            "testimonial_role": "Controls Specialist, Global Packaging Systems"
+          }
+        },
+        "story_QeaXRC": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/10.png",
+            "company_name": "HeavyDuty Conveyors Inc",
+            "testimonial_text": "<p>Stocked our maintenance crib with SKF bearings and timing belts from your tier pricing. The 10+ unit discount saved us $4,800 on the initial order. All bearings came with ABEC ratings and installation specs—our techs replaced 6 failed units in under 3 hours total.</p>",
+            "testimonial_author": "Linda Kowalski",
+            "testimonial_role": "Plant Manager, HeavyDuty Conveyors Inc"
+          }
+        },
+        "story_jK4eNe": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/4.png",
+            "company_name": "ChemPro Processing",
+            "testimonial_text": "<p>Your centrifugal pumps handle corrosive chemicals at 150°C without degradation. ANSI B73.1 compliance was documented with material certs and pressure test reports. We needed 316 stainless wetted parts—quote turnaround was 4 hours, delivery in 10 days. No leaks after 8 months continuous operation.</p>",
+            "testimonial_author": "Dr. Rajesh Patel",
+            "testimonial_role": "Process Engineer, ChemPro Processing"
+          }
+        }
+      },
+      "block_order": [
+        "story_YDfPTx",
+        "story_GY63Bj",
+        "story_biJCBD",
+        "story_QeaXRC",
+        "story_jK4eNe"
+      ],
+      "name": "Customer Stories",
+      "settings": {
+        "heading": "Our customer stories",
+        "cta_text": "See all case studies",
+        "cta_url": "",
+        "section_padding_top": 80,
+        "section_padding_bottom": 40
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "You may also like",
+        "heading_size": "h2",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "square",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "main",
+    "product_specs_tabs_m4hBHM",
+    "customer_stories_LkinPH",
+    "related-products"
+  ]
+}

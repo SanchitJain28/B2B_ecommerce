@@ -1,0 +1,259 @@
+{% comment %}
+  B2B Industrial Promotional Section
+  Showcases key business features and deals
+{% endcomment %}
+
+{{ 'b2b-promo-section.css' | asset_url | stylesheet_tag }}
+
+<section class="b2b-promo-section" style="">
+  <div class="page-width">
+    <div class="b2b-promo-header">
+      {% if section.settings.heading != blank %}
+        <h2 class="b2b-promo-title">{{ section.settings.heading }}</h2>
+      {% endif %}
+      
+      {% if section.settings.subheading != blank %}
+        <p class="b2b-promo-subtitle">{{ section.settings.subheading }}</p>
+      {% endif %}
+      
+      <div class="b2b-promo-actions">
+        {% if section.settings.button_primary_text != blank %}
+          <a href="{{ section.settings.button_primary_link }}" class="b2b-btn b2b-btn--primary">
+            {{ section.settings.button_primary_text }}
+          </a>
+        {% endif %}
+        
+        {% if section.settings.button_secondary_text != blank %}
+          <a href="{{ section.settings.button_secondary_link }}" class="b2b-btn b2b-btn--secondary">
+            {{ section.settings.button_secondary_text }}
+          </a>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="b2b-promo-cards">
+      {% for block in section.blocks %}
+        <div class="b2b-promo-card b2b-promo-card--{{ block.settings.card_style }}" {{ block.shopify_attributes }}>
+          <div class="b2b-promo-card-content">
+            {% if block.settings.label != blank %}
+              <span class="b2b-promo-label">{{ block.settings.label }}</span>
+            {% endif %}
+            
+            {% if block.settings.title != blank %}
+              <h3 class="b2b-promo-card-title">{{ block.settings.title }}</h3>
+            {% endif %}
+            
+            {% if block.settings.text != blank %}
+              <p class="b2b-promo-card-text">{{ block.settings.text }}</p>
+            {% endif %}
+            
+            {% if block.settings.link_text != blank %}
+              <a href="{{ block.settings.link_url }}" class="b2b-promo-link">
+                {{ block.settings.link_text }}
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M6 12L10 8L6 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            {% endif %}
+          </div>
+          
+          <div class="b2b-promo-card-image">
+            {% if block.settings.image != blank %}
+              {{ block.settings.image | image_url: width: 800 | image_tag: loading: 'lazy', alt: block.settings.image.alt }}
+            {% else %}
+              <div class="b2b-promo-placeholder">
+                {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "B2B Promotional Section",
+  "tag": "section",
+  "class": "section-b2b-promo",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Industrial equipment solutions for your operations"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Request quotes, access volume pricing, and get technical support from certified suppliers"
+    },
+    {
+      "type": "header",
+      "content": "Primary Button"
+    },
+    {
+      "type": "text",
+      "id": "button_primary_text",
+      "label": "Button text",
+      "default": "Browse catalog"
+    },
+    {
+      "type": "url",
+      "id": "button_primary_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Secondary Button"
+    },
+    {
+      "type": "text",
+      "id": "button_secondary_text",
+      "label": "Button text",
+      "default": "Request quote"
+    },
+    {
+      "type": "url",
+      "id": "button_secondary_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Section Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "promo_card",
+      "name": "Promotional Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "card_style",
+          "label": "Card style",
+          "options": [
+            {
+              "value": "dark",
+              "label": "Dark"
+            },
+            {
+              "value": "sage",
+              "label": "Sage"
+            },
+            {
+              "value": "light",
+              "label": "Light"
+            }
+          ],
+          "default": "dark"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "VOLUME PRICING"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Save up to 35% on bulk orders"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "Description",
+          "default": "Access tiered pricing on orders of 10+ units. Deeper discounts available for 50+ and 100+ quantities. Contact our sales team for enterprise pricing."
+        },
+        {
+          "type": "text",
+          "id": "link_text",
+          "label": "Link text",
+          "default": "View pricing tiers"
+        },
+        {
+          "type": "url",
+          "id": "link_url",
+          "label": "Link URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "B2B Promotional Section",
+      "settings": {
+        "button_primary_link": "/collections/all",
+        "button_secondary_link": "/pages/request-quote"
+      },
+      "blocks": [
+        {
+          "type": "promo_card",
+          "settings": {
+            "card_style": "dark",
+            "label": "VOLUME PRICING",
+            "title": "Save up to 35% on bulk orders",
+            "text": "Access tiered pricing on orders of 10+ units. Deeper discounts available for 50+ and 100+ quantities. Contact our sales team for enterprise pricing.",
+            "link_text": "View pricing tiers",
+            "link_url": "/pages/volume-pricing"
+          }
+        },
+        {
+          "type": "promo_card",
+          "settings": {
+            "card_style": "sage",
+            "label": "TECHNICAL SUPPORT",
+            "title": "Free technical documentation",
+            "text": "Access CAD models, installation guides, wiring diagrams, and datasheets for all products. Our engineering team provides application support.",
+            "link_text": "Download resources",
+            "link_url": "/pages/technical-resources"
+          }
+        },
+        {
+          "type": "promo_card",
+          "settings": {
+            "card_style": "light",
+            "label": "FAST DELIVERY",
+            "title": "Stock items ship in 24-48 hours",
+            "text": "Over 80% of our catalog is in stock and ready to ship. Track your order in real-time and get delivery updates via email and SMS.",
+            "link_text": "Learn more",
+            "link_url": "/pages/shipping-info"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

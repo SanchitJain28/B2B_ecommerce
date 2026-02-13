@@ -1,0 +1,115 @@
+{% comment %}
+  Product Specifications Tabs Section
+  Features: Specification table, Product description, Popular questions
+  Category-specific technical data for B2B industrial products
+{% endcomment %}
+
+{{ 'product-specs-tabs.css' | asset_url | stylesheet_tag }}
+
+<div class="product-specs-container" data-section-id="{{ section.id }}">
+  <div class="specs-tabs-wrapper">
+    <div class="specs-tabs-nav" role="tablist">
+      <button
+        class="specs-tab-btn active"
+        data-tab="specification"
+        role="tab"
+        aria-selected="true"
+        aria-controls="tab-specification">
+        Specification
+      </button>
+      <button
+        class="specs-tab-btn"
+        data-tab="description"
+        role="tab"
+        aria-selected="false"
+        aria-controls="tab-description">
+        Product Description
+      </button>
+      <button
+        class="specs-tab-btn"
+        data-tab="questions"
+        role="tab"
+        aria-selected="false"
+        aria-controls="tab-questions">
+        Popular Questions
+      </button>
+    </div>
+
+    <div class="specs-tabs-content">
+      <div
+        class="specs-tab-panel active"
+        id="tab-specification"
+        role="tabpanel"
+        data-panel="specification">
+        <div class="specs-table-wrapper">
+          <table class="specs-table" data-category="{{ product.type | downcase | replace: ' ', '-' }}">
+            <tbody class="specs-table-body">
+              <!-- Dynamic content loaded via JS based on product category -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div
+        class="specs-tab-panel"
+        id="tab-description"
+        role="tabpanel"
+        data-panel="description">
+        <div class="description-content">
+          {% if product.description != blank %}
+            {{ product.description }}
+          {% else %}
+            <p class="description-placeholder">Technical documentation and detailed product information available upon request. Contact our technical sales team for comprehensive specifications, performance data, and application guidance.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div
+        class="specs-tab-panel"
+        id="tab-questions"
+        role="tabpanel"
+        data-panel="questions">
+        <div class="questions-accordion" data-category="{{ product.type | downcase | replace: ' ', '-' }}">
+          <!-- Dynamic FAQ content loaded via JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="{{ 'product-specs-tabs.js' | asset_url }}"></script>
+
+{% schema %}
+  {
+    "name": "Product Specs Tabs",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Tab Display Settings"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_specifications",
+        "label": "Show Specifications Tab",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_description",
+        "label": "Show Product Description Tab",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "show_questions",
+        "label": "Show Popular Questions Tab",
+        "default": true
+      }
+    ],
+    "presets": [
+      {
+        "name": "Product Specs Tabs"
+      }
+    ]
+  }
+{% endschema %}

@@ -1,0 +1,15 @@
+{
+  "name": "b2b_portfolio",
+  "version": "1.0.0",
+  "description": "portfolio website for the b2b store",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "pull": "shopify theme pull --theme 158553211101",
+    "push": "shopify theme push --theme 158553211101",
+    "dev": "shopify theme dev --theme 158553211101"
+  }
+}

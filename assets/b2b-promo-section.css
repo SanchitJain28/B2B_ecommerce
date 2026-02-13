@@ -1,0 +1,316 @@
+.b2b-promo-section {
+  padding: 4rem 0;
+  background: #FFFFFF;
+}
+
+.b2b-promo-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
+
+.b2b-promo-title {
+      font-size: 4.5rem;
+    font-weight: 700;
+    line-height: 1;
+    color: black;
+    margin: 0 0 1rem;
+    letter-spacing: -.02em;
+}
+
+.b2b-promo-subtitle {
+      font-size: 2rem;
+    line-height: 1.6;
+    color: #757575;
+    margin: 0 0 2rem;
+    letter-spacing: -0.5px;
+}
+
+.b2b-promo-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.b2b-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.b2b-btn--primary {
+  background: #0b38d5;
+    color: #fff;
+    border-color: #0b38d5;
+    font-size: 1.4rem;
+}
+
+.b2b-btn--primary:hover {
+  background: #0929A3;
+  border-color: #0929A3;
+}
+
+.b2b-btn--primary:active {
+  background: #061D7A;
+  border-color: #061D7A;
+}
+
+.b2b-btn--secondary {
+  background: transparent;
+  color: #3B2E45;
+  border-color: #E7E7E7;
+  font-size: 1.4rem;
+}
+
+.b2b-btn--secondary:hover {
+  background: #E7E7E7;
+  border-color: #E7E7E7;
+}
+
+.b2b-promo-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 7rem;
+}
+
+.b2b-promo-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 480px;
+  border-radius: 2px;
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 1px 2px rgba(59, 46, 69, 0.08);
+}
+
+.b2b-promo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(59, 46, 69, 0.15);
+}
+
+.b2b-promo-card--dark {
+  background: #3B2E45;
+  color: #FFFFFF;
+}
+
+.b2b-promo-card--sage {
+  background: #DEE6C6;
+  color: #3B2E45;
+}
+
+.b2b-promo-card--light {
+  background: #E7E7E7;
+  color: #3B2E45;
+}
+
+.b2b-promo-card-content {
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.b2b-promo-label {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.b2b-promo-card--dark .b2b-promo-label {
+  color: #DEE6C6;
+}
+
+.b2b-promo-card--sage .b2b-promo-label,
+.b2b-promo-card--light .b2b-promo-label {
+  color: #757575;
+}
+
+.b2b-promo-card-title {
+  font-size: 2.475rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem;
+    flex-grow: 1;
+    letter-spacing: -.5px;
+    margin: 0;
+}
+
+.b2b-promo-card--dark .b2b-promo-card-title {
+  color: #FFFFFF;
+}
+
+.b2b-promo-card--sage .b2b-promo-card-title,
+.b2b-promo-card--light .b2b-promo-card-title {
+  color: #3B2E45;
+}
+
+.b2b-promo-card-text {
+  font-size: 1.4375rem;
+    line-height: 1.6;
+    margin: 0 0 1.5rem;
+    flex-grow: 1;
+    letter-spacing: -0.5px;
+}
+
+.b2b-promo-card--dark .b2b-promo-card-text {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.b2b-promo-card--sage .b2b-promo-card-text,
+.b2b-promo-card--light .b2b-promo-card-text {
+  color: #757575;
+}
+
+.b2b-promo-link {
+      display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1.375rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    text-decoration: none;
+    transition: gap .2s ease;
+}
+
+.b2b-promo-card--dark .b2b-promo-link {
+  color: #FFFFFF;
+}
+
+.b2b-promo-card--sage .b2b-promo-link,
+.b2b-promo-card--light .b2b-promo-link {
+  color: #0B38D5;
+}
+
+.b2b-promo-link:hover {
+  gap: 0.75rem;
+}
+
+.b2b-promo-card-image {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b2b-promo-card--dark .b2b-promo-card-image {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.b2b-promo-card--sage .b2b-promo-card-image {
+  background: #FFFFFF;
+}
+
+.b2b-promo-card--light .b2b-promo-card-image {
+  background: #FFFFFF;
+}
+
+.b2b-promo-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.b2b-promo-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.3s ease;
+}
+
+.b2b-promo-card:hover .b2b-promo-card-image img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 989px) {
+  .b2b-promo-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .b2b-promo-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+@media (max-width: 749px) {
+  .b2b-promo-section {
+    padding: 3rem 0;
+  }
+
+  .b2b-promo-header {
+    margin-bottom: 2rem;
+  }
+
+  .b2b-promo-title {
+    font-size: 3.875rem;
+        text-align: start;
+  }
+
+  .b2b-promo-subtitle {
+            font-size: 2rem;
+        line-height: 24px;
+        text-align: left;
+        letter-spacing: 0px;
+        margin-top: 16px;
+  }
+
+  .b2b-promo-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .b2b-btn {
+    width: 100%;
+  }
+
+  .b2b-promo-cards {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-top: 0;
+  }
+
+  .b2b-promo-card:last-child {
+    grid-column: auto;
+    max-width: 100%;
+  }
+
+  .b2b-promo-card {
+    min-height: 420px;
+  }
+
+  .b2b-promo-card-content {
+    padding: 1.5rem;
+  }
+
+  .b2b-promo-card-title {
+    font-size: 1.5rem;
+  }
+
+  .b2b-promo-card-image {
+    height: 200px;
+  }
+}

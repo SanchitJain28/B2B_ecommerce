@@ -1,0 +1,10 @@
+.related-products {
+  display: block;
+}
+
+.related-products__heading {
+    /* margin: 0 0 3rem; */
+    font-size: 29px;
+    letter-spacing: -1px;
+    margin: -5px 0px;
+}

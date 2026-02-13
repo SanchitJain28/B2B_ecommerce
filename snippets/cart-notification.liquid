@@ -1,0 +1,58 @@
+{% comment %}
+  Renders quote cart notification for B2B
+
+  Accepts:
+  - color_scheme: {String} sets the color scheme (optional)
+  - desktop_menu_type: {String} desktop menu type for positioning (optional)
+
+  Usage:
+  {% render 'cart-notification' %}
+{% endcomment %}
+
+<cart-notification>
+  <div class="cart-notification-wrapper{% if desktop_menu_type != 'drawer' %} page-width{% endif %}">
+    <div
+      id="cart-notification"
+      class="cart-notification focus-inset{% if color_scheme %} color-{{ color_scheme }} gradient{% endif %}"
+      aria-modal="true"
+      aria-label="{{ 'general.cart.item_added' | t }}"
+      role="dialog"
+      tabindex="-1">
+      <div class="cart-notification__header">
+        <h2 class="cart-notification__heading">
+          <span class="cart-notification__icon">
+            {{- 'icon-checkmark.svg' | inline_asset_content -}}
+          </span>
+          <span class="cart-notification__title">{{ 'general.cart.item_added' | t }}</span>
+        </h2>
+        <button
+          type="button"
+          class="cart-notification__close"
+          aria-label="{{ 'accessibility.close' | t }}">
+          {{- 'icon-close.svg' | inline_asset_content -}}
+        </button>
+      </div>
+
+      <div id="cart-notification-product" class="cart-notification-product"></div>
+
+      <div class="cart-notification__actions">
+        <a
+          href="/pages/quote-cart"
+          id="cart-notification-button"
+          class="button button--primary button--full-width">
+          {{ 'general.cart.view_empty_cart' | t | replace: 'cart', 'quote' }}
+        </a>
+
+        <button type="button" class="cart-notification__continue">
+          {{ 'general.continue_shopping' | t }}
+        </button>
+      </div>
+    </div>
+  </div>
+</cart-notification>
+
+<style>
+  .cart-notification {
+    display: none;
+  }
+</style>

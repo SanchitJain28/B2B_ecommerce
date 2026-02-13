@@ -1,0 +1,165 @@
+{% comment %}
+  Stats Counter Section
+  Animated statistics with GSAP count-up effect on scroll
+{% endcomment %}
+{{ 'stats-counter.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'stats-counter.js' | asset_url }}" defer="defer"></script>
+
+<div class="stats-counter-section" data-section-id="{{ section.id }}">
+  <div class="stats-container">
+    {% if section.settings.show_title %}
+      <h2 class="stats-section-title">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    <div class="stats-grid">
+      {% for block in section.blocks %}
+        <div class="stat-item" {{ block.shopify_attributes }} data-stat-block>
+          {% if block.settings.icon_svg != blank %}
+            <div class="stat-icon">
+              {{ block.settings.icon_svg }}
+            </div>
+          {% endif %}
+          
+          <div class="stat-number-wrapper">
+            <span class="stat-prefix">{{ block.settings.prefix }}</span>
+            <span 
+              class="stat-number" 
+              data-target="{{ block.settings.number }}"
+              data-duration="{{ block.settings.animation_duration }}"
+            >0</span>
+            <span class="stat-suffix">{{ block.settings.suffix }}</span>
+          </div>
+          
+          <p class="stat-label">{{ block.settings.label }}</p>
+          
+          {% if block.settings.sublabel != blank %}
+            <p class="stat-sublabel">{{ block.settings.sublabel }}</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="{{ 'stats-counter.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Stats Counter",
+  "tag": "section",
+  "class": "section-stats-counter",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show Title",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "By The Numbers"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "html",
+          "id": "icon_svg",
+          "label": "Icon SVG",
+          "info": "Paste SVG code (optional)"
+        },
+        {
+          "type": "text",
+          "id": "prefix",
+          "label": "Prefix",
+          "info": "e.g., $ or #"
+        },
+        {
+          "type": "number",
+          "id": "number",
+          "label": "Number",
+          "default": 100
+        },
+        {
+          "type": "text",
+          "id": "suffix",
+          "label": "Suffix",
+          "default": "+",
+          "info": "e.g., +, K, M, %"
+        },
+        {
+          "type": "range",
+          "id": "animation_duration",
+          "label": "Animation Duration (seconds)",
+          "min": 1,
+          "max": 5,
+          "step": 0.5,
+          "default": 2.5
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Years in Business"
+        },
+        {
+          "type": "text",
+          "id": "sublabel",
+          "label": "Sublabel",
+          "info": "Optional secondary text"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats Counter",
+      "blocks": [
+        {
+          "type": "stat",
+          "settings": {
+            "number": 25,
+            "suffix": "+",
+            "label": "Years in Business",
+            "animation_duration": 2.5
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": 10000,
+            "suffix": "+",
+            "label": "Active Clients",
+            "animation_duration": 3
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": 50000,
+            "suffix": "+",
+            "label": "SKUs Available",
+            "animation_duration": 3
+          }
+        },
+        {
+          "type": "stat",
+          "settings": {
+            "number": 99.8,
+            "suffix": "%",
+            "label": "On-Time Delivery",
+            "animation_duration": 2
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

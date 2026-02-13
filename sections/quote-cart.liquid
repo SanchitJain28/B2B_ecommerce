@@ -1,0 +1,177 @@
+{{ 'quote-cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'quote-cart.js' | asset_url }}" defer></script>
+
+<div class="quote-cart-container">
+  <div class="quote-cart-header">
+    <h1 class="quote-cart-title">Quote Cart</h1>
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <!-- Free Shipping Progress Bar -->
+    {% assign shipping_threshold = 10000 %}
+    {% assign cart_total = cart.total_price %}
+    {% assign remaining = shipping_threshold | minus: cart_total %}
+    {% assign progress_percent = cart_total | times: 100 | divided_by: shipping_threshold %}
+    {% if progress_percent > 100 %}
+      {% assign progress_percent = 100 %}
+    {% endif %}
+
+    <div class="shipping-progress-wrapper">
+      <div class="shipping-progress-bar">
+        <div class="shipping-progress-fill" style="width: {{ progress_percent }}%">_</div>
+      </div>
+      <div class="shipping-progress-text">
+        {% if remaining > 0 %}
+          <span class="shipping-badge">FREE SHIPPING</span>
+          <span class="shipping-message">Add {{ remaining | money }} more</span>
+        {% else %}
+          <span class="shipping-badge success">✓ FREE SHIPPING</span>
+          <span class="shipping-message success">You've unlocked free shipping!</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Main Content Grid -->
+    <div class="quote-cart-grid">
+      <!-- Left Column - Cart Items -->
+      <div class="quote-cart-items">
+        {% for item in cart.items %}
+          <div class="cart-item-card" data-line-index="{{ forloop.index }}">
+            <div class="item-image-wrapper">
+              {% if item.image %}
+                <img
+                  src="{{ item.image | img_url: '200x200' }}"
+                  alt="{{ item.title }}"
+                  class="item-image">
+              {% endif %}
+            </div>
+
+            <div class="item-main-content">
+              <div class="item-header">
+                <div class="item-info">
+                  <h3 class="item-title">{{ item.product.title }}</h3>
+                  {% unless item.variant.title == 'Default Title' %}
+                    <p class="item-variant">{{ item.variant.title }}</p>
+                  {% endunless %}
+                  <p class="item-sku">SKU: {{ item.sku | default: 'N/A' }}</p>
+                </div>
+                <button
+                  type="button"
+                  class="remove-btn"
+                  data-line="{{ forloop.index }}"
+                  aria-label="Remove item">
+                  Remove
+                </button>
+              </div>
+
+              <div class="item-details-row">
+                <div class="item-detail">
+                  <span class="detail-label">Quantity</span>
+                  <div class="quantity-selector">
+                    <button
+                      type="button"
+                      class="qty-btn qty-minus"
+                      data-line="{{ forloop.index }}"
+                      aria-label="Decrease">-</button>
+                    <input
+                      type="number"
+                      class="qty-input"
+                      value="{{ item.quantity }}"
+                      min="1"
+                      data-line="{{ forloop.index }}">
+                    <button
+                      type="button"
+                      class="qty-btn qty-plus"
+                      data-line="{{ forloop.index }}"
+                      aria-label="Increase">+</button>
+                  </div>
+                </div>
+
+                <div class="item-detail">
+                  <span class="detail-label">Notes</span>
+                  <textarea
+                    class="item-notes-input"
+                    placeholder="Add special requirements..."
+                    data-key="{{ item.key }}"
+                    rows="1">{{ cart.attributes[item.key] }}</textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+
+      <!-- Right Column - Summary -->
+      <div class="quote-summary-sidebar">
+        <div class="summary-card">
+          <h2 class="summary-title">Quote Summary</h2>
+
+          <div class="summary-row">
+            <span class="summary-label">Items ({{ cart.item_count }})</span>
+            <span class="summary-value">{{ cart.total_price | money }}</span>
+          </div>
+
+          <div class="summary-row">
+            <span class="summary-label">Delivery</span>
+            <span class="summary-value">
+              {% if remaining > 0 %}
+                Calculated at quote
+              {% else %}
+                FREE
+              {% endif %}
+            </span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total">
+            <span class="summary-label">Estimated Total</span>
+            <span class="summary-value">{{ cart.total_price | money }}</span>
+          </div>
+
+          <a href="/pages/submit-quote" class="btn-submit-quote">Request Quote</a>
+
+          <a href="/collections/all" class="btn-continue-shopping">Continue Shopping</a>
+        </div>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="quote-cart-empty">
+      <svg
+        width="64"
+        height="64"
+        viewBox="0 0 64 64"
+        fill="none"
+        class="empty-icon">
+        <path
+          d="M8 16h48M16 16v40a4 4 0 004 4h24a4 4 0 004-4V16M24 16V8a4 4 0 014-4h8a4 4 0 014 4v8"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round" />
+      </svg>
+      <h2>Your quote cart is empty</h2>
+      <p>Add items to request a quote</p>
+      <a href="/collections/all" class="btn-browse">Browse Products</a>
+    </div>
+  {% endif %}
+</div>
+
+
+{% schema %}
+  {
+    "name": "Quote Cart",
+    "settings": [
+      {
+        "type": "range",
+        "id": "shipping_threshold",
+        "min": 50,
+        "max": 500,
+        "step": 10,
+        "unit": "$",
+        "label": "Free Shipping Threshold",
+        "default": 100
+      }
+    ]
+  }
+{% endschema %}

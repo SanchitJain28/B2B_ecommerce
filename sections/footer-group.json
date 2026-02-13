@@ -1,0 +1,59 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "text_MCgYyN": {
+          "type": "text",
+          "settings": {
+            "heading": "Headquarters",
+            "subtext": "<p>123 Industrial Pkwy<br>Detroit, MI 48201<br>USA</p>"
+          }
+        },
+        "link_list_NmtWcA": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Company",
+            "menu": ""
+          }
+        },
+        "auto_collections_Kyzk9L": {
+          "type": "auto_collections",
+          "settings": {
+            "heading": "Catalog",
+            "limit_count": 6
+          }
+        }
+      },
+      "block_order": [
+        "text_MCgYyN",
+        "link_list_NmtWcA",
+        "auto_collections_Kyzk9L"
+      ],
+      "settings": {
+        "cta_heading": "Ready to optimize your supply chain?",
+        "cta_subtext": "Join 2,000+ manufacturing facilities sourcing parts faster.",
+        "cta_button_text": "Request a Quote",
+        "cta_link": "",
+        "newsletter_heading": "Subscribe to our emails",
+        "newsletter_text": "Don't miss out - get technical datasheets and volume pricing updates directly to your inbox.",
+        "business_hours": "Business Hours: Mon - Fri 08:00 - 18:00 EST",
+        "show_policy": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

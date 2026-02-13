@@ -1,0 +1,25 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "submit-quote": {
+      "type": "submit-quote",
+      "settings": {
+        "image_1": "shopify://shop_images/Gemini_Generated_Image_2g94r02g94r02g94.png",
+        "image_2": "shopify://shop_images/Gemini_Generated_Image_7wnzw17wnzw17wnz.png",
+        "image_3": "shopify://shop_images/13.png",
+        "image_4": "shopify://shop_images/2_093f0b29-c4c0-49fb-9000-9abced6e0a04.png"
+      }
+    }
+  },
+  "order": [
+    "submit-quote"
+  ]
+}

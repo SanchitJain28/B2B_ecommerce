@@ -1,0 +1,223 @@
+.collection-carousel {
+  width: 100%;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.collection-carousel__container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+}
+
+.collection-carousel__heading {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 400;
+  text-align: center;
+  color: #000000;
+  letter-spacing: -0.02em;
+}
+
+.collection-carousel__wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.collection-carousel__track {
+  display: flex;
+  gap: 24px;
+  will-change: transform;
+}
+
+.collection-card {
+  flex: 0 0 calc(33.333% - 16px);
+  min-width: calc(33.333% - 16px);
+  position: relative;
+  cursor: pointer;
+}
+
+.collection-card__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.collection-card__image-wrapper {
+  position: relative;
+    width: 100%;
+    padding-bottom: 120%;
+    overflow: hidden;
+    border-radius: 12px;
+    background-color: #f5f5f5;
+    border: 1px solid #3B2E45;
+}
+
+.collection-card__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.collection-card__placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cccccc;
+}
+
+.collection-card__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.4) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.collection-card:hover .collection-card__image {
+  transform: scale(1.05);
+}
+
+.collection-card:hover .collection-card__overlay {
+  opacity: 1;
+}
+
+.collection-card__content {
+  padding: 20px 0;
+}
+
+.collection-card__title {
+  font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: #000000;
+  margin: 0 0 4px;
+  transition: color 0.2s ease;
+}
+
+.collection-card:hover .collection-card__title {
+  color: #666666;
+}
+
+.collection-card__count {
+  font-family: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #666666;
+  margin: 0;
+}
+
+.collection-carousel__controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.collection-carousel__arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #f5f5f5;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #000000;
+}
+
+.collection-carousel__arrow:hover {
+  background-color: #e8e8e8;
+  transform: scale(1.05);
+}
+
+.collection-carousel__arrow:active {
+  transform: scale(0.95);
+}
+
+.collection-carousel__arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.collection-carousel__arrow:disabled:hover {
+  background-color: #f5f5f5;
+  transform: scale(1);
+}
+
+@media (max-width: 1024px) {
+  .collection-carousel__container {
+    padding: 0 32px;
+  }
+
+  .collection-card {
+    flex: 0 0 calc(50% - 12px);
+    min-width: calc(50% - 12px);
+  }
+
+  .collection-carousel__track {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .collection-carousel__container {
+    padding: 0 24px;
+  }
+
+  .collection-carousel__heading {
+    margin-bottom: 40px;
+  }
+
+  .collection-card {
+    flex: 0 0 calc(100% - 48px);
+    min-width: calc(100% - 48px);
+  }
+
+  .collection-carousel__track {
+    gap: 16px;
+  }
+
+  .collection-card__title {
+    font-size: 20px;
+  }
+
+  .collection-carousel__arrow {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .collection-carousel__container {
+    padding: 0 16px;
+  }
+
+  .collection-card__content {
+    padding: 16px 0;
+  }
+
+  .collection-card__title {
+    font-size: 18px;
+  }
+
+  .collection-carousel__arrow {
+    width: 40px;
+    height: 40px;
+  }
+}

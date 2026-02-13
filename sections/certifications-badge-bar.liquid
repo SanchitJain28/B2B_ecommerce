@@ -1,0 +1,138 @@
+{% comment %}
+  Certifications Badge Bar Section
+  Displays certification logos with hover effects and optional modal details
+{% endcomment %}
+
+{{ 'certifications-badge-bar.css' | asset_url | stylesheet_tag }}
+<div class="certifications-badge-bar" data-section-id="{{ section.id }}">
+  <div class="certifications-container">
+    {% if section.settings.show_title %}
+      <h2 class="certifications-title">{{ section.settings.title }}</h2>
+    {% endif %}
+    
+    <div class="certifications-grid">
+      {% for block in section.blocks %}
+        <div class="certification-item" {{ block.shopify_attributes }}>
+          {% if block.settings.cert_image != blank %}
+            <div class="cert-image-wrapper">
+              <img 
+                src="{{ block.settings.cert_image | image_url: width: 200 }}"
+                alt="{{ block.settings.cert_name }}"
+                loading="lazy"
+                class="cert-logo"
+              >
+            </div>
+          {% endif %}
+          
+          {% if block.settings.show_name %}
+            <p class="cert-name">{{ block.settings.cert_name }}</p>
+          {% endif %}
+          
+          {% if block.settings.cert_id != blank %}
+            <p class="cert-id">{{ block.settings.cert_id }}</p>
+          {% endif %}
+          
+          {% if block.settings.cert_description != blank %}
+            <div class="cert-tooltip">
+              <p>{{ block.settings.cert_description }}</p>
+            </div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Certifications Badge Bar",
+  "tag": "section",
+  "class": "section-certifications",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_title",
+      "label": "Show Title",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Certified & Compliant"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "certification",
+      "name": "Certification",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "cert_image",
+          "label": "Certification Logo"
+        },
+        {
+          "type": "text",
+          "id": "cert_name",
+          "label": "Certification Name",
+          "default": "ISO 9001"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_name",
+          "label": "Show Name",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "cert_id",
+          "label": "Certification ID/Year",
+          "info": "e.g., 2015 or Cert #12345"
+        },
+        {
+          "type": "textarea",
+          "id": "cert_description",
+          "label": "Description (Tooltip)",
+          "info": "Appears on hover"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Certifications Badge Bar",
+      "blocks": [
+        {
+          "type": "certification",
+          "settings": {
+            "cert_name": "ISO 9001",
+            "cert_id": "2015"
+          }
+        },
+        {
+          "type": "certification",
+          "settings": {
+            "cert_name": "UL Listed",
+            "cert_id": "Certified"
+          }
+        },
+        {
+          "type": "certification",
+          "settings": {
+            "cert_name": "CE Marked",
+            "cert_id": "EU Compliant"
+          }
+        },
+        {
+          "type": "certification",
+          "settings": {
+            "cert_name": "OSHA",
+            "cert_id": "Compliant"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

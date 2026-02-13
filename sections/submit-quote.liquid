@@ -1,0 +1,376 @@
+{{ 'submit-quote.css' | asset_url | stylesheet_tag }}
+
+  <div class="submit-quote-layout">
+  <!-- COLUMN 1: Sidebar Steps -->
+  <aside class="layout-sidebar">
+    <div class="brand-logo">
+      <!-- You can replace text with your logo img tag -->
+      <span class="logo-text">{{ shop.name }}</span>
+    </div>
+
+    <div class="vertical-progress">
+      <div class="v-step active" data-step="1">
+        <div class="v-circle"></div>
+        <span class="v-label">Contact Info</span>
+      </div>
+      <div class="v-step" data-step="2">
+        <div class="v-circle"></div>
+        <span class="v-label">Quote Details</span>
+      </div>
+      <div class="v-step" data-step="3">
+        <div class="v-circle"></div>
+        <span class="v-label">Requirements</span>
+      </div>
+      <div class="v-step" data-step="4">
+        <div class="v-circle"></div>
+        <span class="v-label">Review</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- COLUMN 2: Form Content -->
+  <main class="layout-main">
+    <div class="form-container">
+      <form id="quoteForm" class="quote-form">
+        <!-- Stage 1 -->
+        <div class="form-stage active" data-stage="1">
+          <h1 class="stage-title">How can we reach you?</h1>
+
+          <div class="form-group">
+            <label for="companyName">Full Name</label>
+            <input
+              type="text"
+              id="contactName"
+              name="contactName"
+              placeholder="John Doe"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="companyName">Company</label>
+            <input
+              type="text"
+              id="companyName"
+              name="companyName"
+              placeholder="Acme Corp"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="john@example.com"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone</label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="+1 (555) 000-0000"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="industry">Your Role / Industry</label>
+            <select
+              id="industry"
+              name="industry"
+              required>
+              <option value="">Select option...</option>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="automotive">Automotive</option>
+              <option value="food-beverage">Food & Beverage</option>
+              <option value="packaging">Packaging</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <!-- Back button hidden on step 1 -->
+            <div></div>
+            <button
+              type="button"
+              class="btn-primary"
+              data-next="2">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 2 -->
+        <div class="form-stage" data-stage="2">
+          <h2 class="stage-title">Quote Details</h2>
+
+          <div class="cart-items-review">
+            <h3>Requested Items</h3>
+            <div id="cartItemsDisplay"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="poNumber">PO Number (Optional)</label>
+            <input
+              type="text"
+              id="poNumber"
+              name="poNumber">
+          </div>
+
+          <div class="form-group">
+            <label for="deliveryDate">Requested Delivery Date</label>
+            <input
+              type="date"
+              id="deliveryDate"
+              name="deliveryDate"
+              required>
+          </div>
+
+          <div class="form-group">
+            <label for="shippingAddress">Shipping Address</label>
+            <textarea
+              id="shippingAddress"
+              name="shippingAddress"
+              rows="3"
+              required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-text"
+              data-prev="1">
+              Go Back
+            </button>
+            <button
+              type="button"
+              class="btn-primary"
+              data-next="3">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 3 -->
+        <div class="form-stage" data-stage="3">
+          <h2 class="stage-title">Requirements</h2>
+
+          <div class="form-group">
+            <label for="specialRequirements">Special Requirements</label>
+            <textarea
+              id="specialRequirements"
+              name="specialRequirements"
+              rows="5"
+              class="auto-grow"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="orderFrequency">Order Frequency</label>
+            <select
+              id="orderFrequency"
+              name="orderFrequency"
+              required>
+              <option value="">Select frequency</option>
+              <option value="one-time">One-time order</option>
+              <option value="monthly">Monthly</option>
+              <option value="annual">Annual</option>
+            </select>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-text"
+              data-prev="2">
+              Go Back
+            </button>
+            <button
+              type="button"
+              class="btn-primary"
+              data-next="4">
+              Continue
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage 4 -->
+        <div class="form-stage" data-stage="4">
+          <h2 class="stage-title">Review</h2>
+
+          <div class="review-grid">
+            <div class="review-item">
+              <span class="review-label">Contact</span>
+              <span class="review-value" id="review-contactName"></span>
+            </div>
+            <div class="review-item">
+              <span class="review-label">Company</span>
+              <span class="review-value" id="review-companyName"></span>
+            </div>
+            <div class="review-item">
+              <span class="review-label">Email</span>
+              <span class="review-value" id="review-email"></span>
+            </div>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                id="termsAccept"
+                required>
+              <span>I agree to the terms and conditions</span>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button
+              type="button"
+              class="btn-text"
+              data-prev="3">
+              Go Back
+            </button>
+            <button
+              type="submit"
+              class="btn-primary"
+              id="submitBtn">
+              Submit Request
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- COLUMN 3: Dynamic Visuals -->
+  <aside class="layout-visual">
+    <div class="visual-wrapper">
+      {% if section.settings.image_1 != blank %}
+        {{
+          section.settings.image_1 | image_url: width: 1000 | image_tag: class: 'stage-image active', data-step-image: '1', loading: 'eager'
+        }}
+      {% else %}
+        <div
+          class="stage-image placeholder active"
+          data-step-image="1"
+          style="background-color: #f3f4f6;"></div>
+      {% endif %}
+
+      {% if section.settings.image_2 != blank %}
+        {{
+          section.settings.image_2 | image_url: width: 1000 | image_tag: class: 'stage-image', data-step-image: '2', loading: 'lazy'
+        }}
+      {% else %}
+        <div
+          class="stage-image placeholder"
+          data-step-image="2"
+          style="background-color: #e5e7eb;"></div>
+      {% endif %}
+
+      {% if section.settings.image_3 != blank %}
+        {{
+          section.settings.image_3 | image_url: width: 1000 | image_tag: class: 'stage-image', data-step-image: '3', loading: 'lazy'
+        }}
+      {% else %}
+        <div
+          class="stage-image placeholder"
+          data-step-image="3"
+          style="background-color: #d1d5db;"></div>
+      {% endif %}
+
+      {% if section.settings.image_4 != blank %}
+        {{
+          section.settings.image_4 | image_url: width: 1000 | image_tag: class: 'stage-image', data-step-image: '4', loading: 'lazy'
+        }}
+      {% else %}
+        <div
+          class="stage-image placeholder"
+          data-step-image="4"
+          style="background-color: #9ca3af;"></div>
+      {% endif %}
+
+      <!-- Optional content overlay on image -->
+      <div class="visual-overlay">
+        <div class="quote-card">
+          <p>Did you know? We help brands reduce carbon footprint with eco-friendly options.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Inline Script to sync Images with existing logic -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const buttons = document.querySelectorAll('[data-next], [data-prev]');
+
+    // Function to switch images
+    const switchImage = (step) => {
+      // Update Sidebar Circles
+      document.querySelectorAll('.v-step').forEach((el) => {
+        el.classList.remove('active');
+        if (el.dataset.step == step) el.classList.add('active');
+      });
+
+      // Update Right Side Images
+      document.querySelectorAll('.stage-image').forEach((img) => {
+        img.classList.remove('active');
+        if (img.dataset.stepImage == step) img.classList.add('active');
+      });
+    };
+
+    // Listen to button clicks to trigger image switch
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', function () {
+        const nextStep = this.dataset.next;
+        const prevStep = this.dataset.prev;
+
+        // Note: Actual form validation logic is likely in your 'submit-quote.js'
+        // This just assumes if the click happens, we try to switch visuals
+        if (nextStep) {
+          // Simple timeout to allow validation to run first
+          setTimeout(() => {
+            if (document.querySelector(`.form-stage[data-stage="${nextStep}"]`).classList.contains('active')) {
+              switchImage(nextStep);
+            }
+          }, 50);
+        }
+        if (prevStep) {
+          switchImage(prevStep);
+        }
+      });
+    });
+  });
+</script>
+
+<script src="{{ 'submit-quote.js' | asset_url }}" defer></script>
+
+{% schema %}
+  {
+    "name": "Submit Quote Page",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "image_1",
+        "label": "Step 1 Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_2",
+        "label": "Step 2 Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_3",
+        "label": "Step 3 Image"
+      },
+      {
+        "type": "image_picker",
+        "id": "image_4",
+        "label": "Step 4 Image"
+      }
+    ]
+  }
+{% endschema %}

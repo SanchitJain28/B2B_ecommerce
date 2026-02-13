@@ -1,0 +1,130 @@
+{% comment %}
+  Section: Related Products (B2B Style)
+  Description: Displays products from the same collection in a horizontal list card format.
+  Logic: Shows up to 8 products. Activates GSAP carousel if product count > 4.
+{% endcomment %}
+
+<!-- GSAP CDN (Ensure these are loaded only once in your theme, preferably in theme.liquid) -->
+<script src="{{ 'related-products.js' | asset_url }}" defer></script>
+
+{{ 'related-products.css' | asset_url | stylesheet_tag }}
+
+{% assign current_product = product %}
+{% assign related_collection = current_product.collections.first %}
+{% assign limit = 8 %}
+{% assign product_count = 0 %}
+
+{% if related_collection %}
+  <section class="related-products-section" data-section-id="{{ section.id }}">
+    <div class="related-products__container">
+
+      <div class="related-products__header">
+        <h2 class="related-products__title">{{ section.settings.heading }}</h2>
+
+        <!-- Navigation Buttons (Hidden if <= 4 products via JS) -->
+        <div class="related-products__nav">
+          <button class="nav-btn prev-btn" aria-label="Previous slide">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"><path
+                d="M15 18L9 12L15 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round" /></svg>
+          </button>
+          <button class="nav-btn next-btn" aria-label="Next slide">
+            <svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"><path
+                d="M9 18L15 12L9 6"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="related-products__wrapper">
+        <div class="related-products__track">
+          {% for item in related_collection.products limit: limit %}
+            {% unless item.id == current_product.id %}
+              {% assign product_count = product_count | plus: 1 %}
+
+                <div class="related-products__card">
+                <!-- Image Column -->
+                <div class="card__image-wrapper">
+                  <a href="{{ item.url }}">
+                    {% if item.featured_image %}
+                      <img
+                        src="{{ item.featured_image | image_url: width: 200 }}"
+                        alt="{{ item.title | escape }}"
+                        loading="lazy"
+                        width="100"
+                        height="100"
+                        class="card__image">
+                    {% else %}
+                      {{ 'product-1' | placeholder_svg_tag: 'card__image placeholder' }}
+                    {% endif %}
+                  </a>
+                </div>
+
+                <!-- Content Column -->
+                <div class="card__content">
+                  <a href="{{ item.url }}" class="card__title-link">
+                    <h3 class="card__title">{{ item.title }}</h3>
+                  </a>
+
+                  <!-- B2B Logic: Show Min Qty or SKU -->
+                  <div class="card__meta">
+                    {% if item.metafields.custom.minimum_order_quantity %}
+                      <span class="card__moq">Min. {{ item.metafields.custom.minimum_order_quantity }} pieces</span>
+                    {% else %}
+                      <!-- Fallback to variant policy or default text -->
+                      <span class="card__moq">Min. 1 piece</span>
+                    {% endif %}
+                  </div>
+                </div>
+
+
+              </div>
+            {% endunless %}
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- Hidden data attribute to pass count to JS -->
+      <div
+        id="rp-count-{{ section.id }}"
+        data-count="{{ product_count }}"
+        style="display:none;"></div>
+
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+  {
+    "name": "Related Products (B2B)",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Section Heading",
+        "default": "Related products"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Related Products (B2B)"
+      }
+    ]
+  }
+{% endschema %}

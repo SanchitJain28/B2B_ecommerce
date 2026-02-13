@@ -1,0 +1,333 @@
+{{ 'footer-b2b.css' | asset_url | stylesheet_tag }}
+
+  <footer class="footer-b2b">
+
+  {%- comment -%} TOP CTA BANNER {%- endcomment -%}
+  <div class="footer-b2b__cta-banner">
+    <div class="page-width footer-b2b__cta-inner">
+      <div class="footer-b2b__cta-content">
+        <h2 class="footer-b2b__cta-title">{{ section.settings.cta_heading | escape }}</h2>
+        {%- if section.settings.cta_subtext != blank -%}
+          <p class="footer-b2b__cta-text">{{ section.settings.cta_subtext }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="footer-b2b__cta-action">
+        {%- if section.settings.cta_badge_image != blank -%}
+          <div class="footer-b2b__badge">
+            {{ section.settings.cta_badge_image | image_url: width: 120 | image_tag: loading: 'lazy' }}
+          </div>
+        {%- else -%}
+          <div class="footer-b2b__badge-text">
+            <span class="badge-icon">✓</span>
+            <span>Authorized<br>Distributor</span>
+          </div>
+        {%- endif -%}
+
+        <a href="{{ section.settings.cta_link }}" class="footer-b2b__cta-button">
+          {{ section.settings.cta_button_text }}
+        </a>
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} MAIN CONTENT GRID {%- endcomment -%}
+  <div class="footer-b2b__main">
+    <div class="page-width">
+      <div class="footer-b2b__grid">
+
+        {%- comment -%} 
+                    LOOP THROUGH BLOCKS
+                    We have specific blocks for "Auto Collections" and "Menus"
+                {%- endcomment -%}
+        {%- for block in section.blocks -%}
+          <div class="footer-b2b__column" {{ block.shopify_attributes }}>
+
+            {%- if block.settings.heading != blank -%}
+              <h3 class="footer-b2b__column-title">{{ block.settings.heading }}</h3>
+            {%- endif -%}
+
+            {%- case block.type -%}
+
+              {%- comment -%} BLOCK: AUTOMATIC COLLECTIONS LIST {%- endcomment -%}
+              {%- when 'auto_collections' -%}
+                <ul class="footer-b2b__links list-unstyled">
+                  {%- for collection in collections limit: block.settings.limit_count -%}
+                    {%- if collection.products_count > 0 -%}
+                      <li>
+                        <a href="{{ collection.url }}" class="footer-b2b__link">
+                          {{ collection.title }}
+                        </a>
+                      </li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- if collections.size == 0 -%}
+                    <li>
+                      <a href="#" class="footer-b2b__link">Motors & Drives</a>
+                    </li>
+                    <li>
+                      <a href="#" class="footer-b2b__link">Pneumatics</a>
+                    </li>
+                    <li>
+                      <a href="#" class="footer-b2b__link">Automation</a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+
+              {%- comment -%} BLOCK: STANDARD MENU {%- endcomment -%}
+              {%- when 'link_list' -%}
+                <ul class="footer-b2b__links list-unstyled">
+                  {%- if block.settings.menu != blank -%}
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a href="{{ link.url }}" class="footer-b2b__link">{{ link.title }}</a>
+                      </li>
+                    {%- endfor -%}
+                  {%- else -%}
+                    {%- comment -%} FALLBACK LINKS if no menu selected {%- endcomment -%}
+                    <li>
+                      <a href="/pages/about-us" class="footer-b2b__link">About Us</a>
+                    </li>
+                    <li>
+                      <a href="/pages/contact" class="footer-b2b__link">Contact Support</a>
+                    </li>
+                    <li>
+                      <a href="/policies/shipping-policy" class="footer-b2b__link">Shipping Policy</a>
+                    </li>
+                    <li>
+                      <a href="/policies/refund-policy" class="footer-b2b__link">Returns</a>
+                    </li>
+                  {%- endif -%}
+                </ul>
+
+              {%- comment -%} BLOCK: TEXT/ADDRESS {%- endcomment -%}
+              {%- when 'text' -%}
+                <div class="footer-b2b__text rte">
+                  {{ block.settings.subtext }}
+                </div>
+
+            {%- endcase -%}
+          </div>
+        {%- endfor -%}
+
+        {%- comment -%} NEWSLETTER COLUMN (Hardcoded to ensure it always appears) {%- endcomment -%}
+        <div class="footer-b2b__column footer-b2b__column--newsletter">
+          <h3 class="footer-b2b__column-title">{{ section.settings.newsletter_heading }}</h3>
+          <p class="footer-b2b__newsletter-text">{{ section.settings.newsletter_text }}</p>
+
+          {%- form 'customer'
+            , id: 'FooterNewsletter'
+            , class: 'footer-b2b__form' -%}
+            <input
+              type="hidden"
+              name="contact[tags]"
+              value="newsletter">
+
+            <div class="footer-b2b__input-group">
+              <input
+                id="NewsletterForm--{{ section.id }}"
+                type="email"
+                name="contact[email]"
+                class="footer-b2b__input"
+                value="{{ form.email }}"
+                aria-required="true"
+                autocorrect="off"
+                autocapitalize="off"
+                autocomplete="email"
+                placeholder="Work email address"
+                required>
+              <button
+                type="submit"
+                class="footer-b2b__submit"
+                name="commit"
+                aria-label="Subscribe">
+                Subscribe
+              </button>
+            </div>
+            {%- if form.posted_successfully? -%}
+              <p
+                class="footer-b2b__success-message"
+                tabindex="-1"
+                autofocus>
+                {{ 'newsletter.success' | t }}
+              </p>
+            {%- endif -%}
+            {%- if form.errors -%}
+              <small class="footer-b2b__error-message">
+                {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+              </small>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} BOTTOM BAR {%- endcomment -%}
+  <div class="footer-b2b__bottom">
+    <div class="page-width footer-b2b__bottom-inner">
+      <div class="footer-b2b__copyright">
+        <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}. All rights reserved.</span>
+        {%- if section.settings.show_policy -%}
+          <span class="footer-b2b__separator">·</span>
+          <a href="/policies/privacy-policy">Privacy</a>
+          <span class="footer-b2b__separator">·</span>
+          <a href="/policies/terms-of-service">Terms</a>
+        {%- endif -%}
+      </div>
+
+      <div class="footer-b2b__hours">
+        <span class="icon-clock" style="margin-right:5px;">🕒</span>
+        <span>{{ section.settings.business_hours }}</span>
+      </div>
+
+      <div class="footer-b2b__social">
+        {%- render 'social-icons'
+          , class: 'footer__list-social' -%}
+      </div>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+  {
+    "name": "B2B Industrial Footer",
+    "max_blocks": 4,
+    "settings": [
+      {
+        "type": "header",
+        "content": "CTA Banner"
+      },
+      {
+        "type": "text",
+        "id": "cta_heading",
+        "default": "Ready to optimize your supply chain?",
+        "label": "Heading"
+      },
+      {
+        "type": "textarea",
+        "id": "cta_subtext",
+        "default": "Join 2,000+ manufacturing facilities sourcing parts faster.",
+        "label": "Subtext"
+      },
+      {
+        "type": "text",
+        "id": "cta_button_text",
+        "default": "Request a Quote",
+        "label": "Button Label"
+      }, {
+        "type": "url",
+        "id": "cta_link",
+        "label": "Button Link"
+      }, {
+        "type": "image_picker",
+        "id": "cta_badge_image",
+        "label": "Trust Badge (Optional)"
+      }, {
+        "type": "header",
+        "content": "Newsletter"
+      }, {
+        "type": "text",
+        "id": "newsletter_heading",
+        "default": "Subscribe to our emails",
+        "label": "Heading"
+      }, {
+        "type": "textarea",
+        "id": "newsletter_text",
+        "default": "Don't miss out - get technical datasheets and volume pricing updates directly to your inbox.",
+        "label": "Text"
+      }, {
+        "type": "header",
+        "content": "Bottom Bar"
+      }, {
+        "type": "text",
+        "id": "business_hours",
+        "default": "Business Hours: Mon - Fri 08:00 - 18:00 EST",
+        "label": "Business Hours"
+      }, {
+        "type": "checkbox",
+        "id": "show_policy",
+        "default": true,
+        "label": "Show Policy Links"
+      }
+    ],
+    "blocks": [
+      {
+        "type": "auto_collections",
+        "name": "Auto Collections List",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "default": "Catalog",
+            "label": "Heading"
+          }, {
+            "type": "range",
+            "id": "limit_count",
+            "min": 1,
+            "max": 10,
+            "step": 1,
+            "label": "Number of Collections",
+            "default": 6
+          }
+        ]
+      }, {
+        "type": "link_list",
+        "name": "Menu Links",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "default": "Company",
+            "label": "Heading"
+          }, {
+            "type": "link_list",
+            "id": "menu",
+            "label": "Select Menu",
+            "info": "Leave blank to show default pages (About, Contact, etc)"
+          }
+        ]
+      }, {
+        "type": "text",
+        "name": "Address/Text",
+        "settings": [
+          {
+            "type": "text",
+            "id": "heading",
+            "default": "Headquarters",
+            "label": "Heading"
+          }, {
+            "type": "richtext",
+            "id": "subtext",
+            "default": "<p>123 Industrial Pkwy<br>Detroit, MI 48201<br>USA</p>",
+            "label": "Text"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "B2B Industrial Footer",
+        "blocks": [
+          {
+            "type": "auto_collections",
+            "settings": {
+              "heading": "Our Catalog"
+            }
+          }, {
+            "type": "link_list",
+            "settings": {
+              "heading": "Company"
+            }
+          }, {
+            "type": "link_list",
+            "settings": {
+              "heading": "Support"
+            }
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

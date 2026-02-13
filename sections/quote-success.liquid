@@ -1,0 +1,94 @@
+{{ 'quote-success.css' | asset_url | stylesheet_tag }}
+
+<div class="quote-success-wrapper">
+  <div class="success-container">
+    
+    <!-- Header Section -->
+    <header class="success-header">
+      <div class="icon-circle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+      </div>
+      <h1 class="success_h2">Quote Request Received</h1>
+      <p class="success__subtitle">Thank you, <span id="conf-name" class="skeleton-text">Customer</span>. We have received your request.</p>
+    </header>
+
+    <!-- Reference Box -->
+    <div class="reference-box">
+      <div class="ref-label">Reference ID</div>
+      <div class="ref-number" id="conf-id">Generating...</div>
+      <div class="ref-status">
+        <span class="status-dot"></span> Pending Review
+      </div>
+    </div>
+
+    <!-- Timeline / Next Steps -->
+    <div class="process-timeline">
+      <div class="timeline-step complete">
+        <div class="step-dot"></div>
+        <div class="step-text">Request Submitted</div>
+      </div>
+      <div class="timeline-step active">
+        <div class="step-dot"></div>
+        <div class="step-text">Engineering Review<br><span class="details">Est. 24-48 Hrs</span></div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-dot"></div>
+        <div class="step-text">Pricing & Availability</div>
+      </div>
+      <div class="timeline-step">
+        <div class="step-dot"></div>
+        <div class="step-text">Final Invoice</div>
+      </div>
+    </div>
+
+    <!-- Dynamic Summary -->
+    <div class="request-summary">
+      <h3>Request Details</h3>
+      
+      <div class="summary-grid">
+        <div class="summary-item">
+          <span class="label">Sent To</span>
+          <span class="value" id="conf-email">...</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Date</span>
+          <span class="value" id="conf-date">...</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Industry</span>
+          <span class="value" id="conf-industry">...</span>
+        </div>
+        <div class="summary-item">
+          <span class="label">Requested Items</span>
+          <span class="value" id="conf-count">...</span>
+        </div>
+      </div>
+
+      <!-- Specific Requirements Block -->
+      <div class="summary-notes">
+        <span class="label">Special Requirements:</span>
+        <p class="value-text" id="conf-reqs">None specified.</p>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="action-buttons">
+      <a href="/" class="btn-primary">Return to Catalog</a>
+      <button type="button" class="btn-secondary" id="printBtn">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+        Print Confirmation
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<script src="{{ 'quote-success.js' | asset_url }}" defer></script>
+
+{% schema %}
+  {
+    "name": "Quote Success",
+    "settings": [],
+    "presets": [{"name": "Quote Success"}]
+  }
+{% endschema %}

@@ -1,0 +1,158 @@
+{% schema %}
+  {
+    "name": "Customer Stories",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Our customer stories"
+      },
+      {
+        "type": "text",
+        "id": "cta_text",
+        "label": "CTA Button Text",
+        "default": "See all case studies"
+      },
+      {
+        "type": "url",
+        "id": "cta_url",
+        "label": "CTA Button URL"
+      },
+      {
+        "type": "range",
+        "id": "section_padding_top",
+        "min": 0,
+        "max": 120,
+        "step": 4,
+        "unit": "px",
+        "label": "Section Padding Top",
+        "default": 80
+      },
+      {
+        "type": "range",
+        "id": "section_padding_bottom",
+        "min": 0,
+        "max": 120,
+        "step": 4,
+        "unit": "px",
+        "label": "Section Padding Bottom",
+        "default": 80
+      }
+    ],
+    "blocks": [
+      {
+        "type": "story",
+        "name": "Customer Story",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "text",
+            "id": "company_name",
+            "label": "Company Name"
+          },
+          {
+            "type": "richtext",
+            "id": "testimonial_text",
+            "label": "Testimonial Text"
+          },
+          {
+            "type": "text",
+            "id": "testimonial_author",
+            "label": "Testimonial Author"
+          },
+          {
+            "type": "text",
+            "id": "testimonial_role",
+            "label": "Author Role & Company"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Customer Stories",
+        "blocks": [
+          {
+            "type": "story"
+          },
+          {
+            "type": "story"
+          },
+          {
+            "type": "story"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}
+
+{{ 'customer-stories.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'customer-stories.js' | asset_url }}" defer="defer"></script>
+
+<section
+  class="customer-stories"
+  style="padding-bottom: {{ section.settings.section_padding_bottom }}px;"
+  data-section-id="{{ section.id }}">
+  <div class="customer-stories__container">
+    {% if section.settings.heading != blank %}
+      <h2 class="customer-stories__heading">{{ section.settings.heading }}</h2>
+    {% endif %}
+
+    {% if section.blocks.size > 0 %}
+      <div class="customer-stories__carousel-wrapper">
+        <div class="customer-stories__carousel">
+          {% for block in section.blocks %}
+            <div
+              class="customer-story"
+              data-index="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}>
+              {% if block.settings.image != blank %}
+                <div class="customer-story__image-wrapper">
+                  {{ block.settings.image | image_url: width: 800 | image_tag:  loading: 'lazy', class: 'customer-story__image', alt: block.settings.company_name }}
+                </div>
+              {% endif %}
+              {% if block.settings.company_name != blank %}
+                <p class="customer-story__company">{{ block.settings.company_name }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="customer-stories__testimonial-wrapper">
+        {% for block in section.blocks %}
+          <div
+            class="customer-stories__testimonial"
+            data-testimonial-index="{{ forloop.index0 }}"
+            style="{% if forloop.index0 != 0 %}display: none;{% endif %}">
+            {% if block.settings.testimonial_text != blank %}
+              <blockquote class="customer-stories__quote">
+                {{ block.settings.testimonial_text }}
+              </blockquote>
+            {% endif %}
+            {% if block.settings.testimonial_author != blank %}
+              <p class="customer-stories__author">{{ block.settings.testimonial_author }}</p>
+            {% endif %}
+            {% if block.settings.testimonial_role != blank %}
+              <p class="customer-stories__role">{{ block.settings.testimonial_role }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if section.settings.cta_text != blank and section.settings.cta_url != blank %}
+      <div class="customer-stories__cta">
+        <a href="{{ section.settings.cta_url }}" class="customer-stories__button">
+          {{ section.settings.cta_text }}
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>

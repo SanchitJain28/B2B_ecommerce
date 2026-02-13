@@ -1,0 +1,429 @@
+:root {
+  --color-primary: #FFFFFF;
+  --color-secondary: #0B38D5;
+  --color-accent: #3B2E45;
+  --color-sage: #DEE6C6;
+  --color-neutral: #E7E7E7;
+  
+  --color-background: #FFFFFF;
+  --color-background-alt: #E7E7E7;
+  --color-background-subtle: #DEE6C6;
+  
+  --color-text-primary: #3B2E45;
+  --color-text-secondary: #0B38D5;
+  --color-text-muted: #757575;
+  
+  --color-border: #E7E7E7;
+  --color-border-focus: #0B38D5;
+  
+  --color-interactive: #0B38D5;
+  --color-interactive-hover: #0929A3;
+  --color-interactive-active: #061D7A;
+  
+  --shadow-sm: 0 1px 2px rgba(59, 46, 69, 0.08);
+  --shadow-md: 0 4px 6px rgba(59, 46, 69, 0.12);
+  --shadow-lg: 0 10px 20px rgba(59, 46, 69, 0.15);
+  --overlay: rgba(59, 46, 69, 0.4);
+}
+
+/* Container & Layout */
+.request-quote-container {
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+/* The Grid System */
+.quote-layout-grid {
+  display: grid;
+  grid-template-columns: 40% 1fr; /* Image width fixed at 400px, Form takes rest */
+  background: var(--color-background);
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  overflow: hidden; /* Keeps image corners rounded */
+  align-items: stretch;
+}
+
+/* LEFT SIDE: Sidebar Image */
+.quote-sidebar {
+  position: relative;
+  background-color: var(--color-sage);
+  min-height: 100%;
+}
+
+.sidebar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures image fills height without distortion */
+  display: block;
+}
+
+.sidebar-placeholder {
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-interactive);
+  opacity: 0.1;
+}
+
+/* RIGHT SIDE: Content Area */
+.quote-content {
+  padding: 48px;
+}
+
+/* Header */
+.request-quote-header {
+  text-align: left; /* Aligned left for desktop */
+  margin-bottom: 40px;
+}
+
+.page-title {
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.page-description {
+  font-size: 17px;
+  color: var(--color-text-muted);
+  margin: 0;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+
+/* Form Sections */
+.form-section {
+  background: #f8f8f8;
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin: 0 0 24px 0;
+  letter-spacing: -0.5px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--color-border);
+}
+
+/* Form Groups */
+.form-group {
+  margin-bottom: 6px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+label {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.3px;
+}
+
+.required {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* Form Inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--color-text-primary);
+  background: var(--color-background);
+  transition: all 0.2s ease;
+  letter-spacing: -0.3px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+  box-shadow: 0 0 0 4px rgba(11, 56, 213, 0.1);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-muted);
+}
+
+select {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='14' height='8' viewBox='0 0 14 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%233B2E45' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 44px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+  line-height: 1.5;
+}
+
+.field-hint {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: 6px;
+  letter-spacing: -0.3px;
+}
+
+/* Form Actions */
+.form-actions {
+  text-align: center;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 2px solid var(--color-border);
+}
+
+.btn-submit-request {
+  background: var(--color-interactive);
+  color: white;
+  border: none;
+  padding: 16px 48px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: -0.3px;
+  width: 100%;
+  position: relative;
+}
+
+.btn-submit-request:hover:not(:disabled) {
+  background: var(--color-interactive-hover);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn-submit-request:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.submit-loader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+}
+
+.form-footer-text {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 16px 0 0 0;
+  letter-spacing: -0.3px;
+}
+
+/* Spinner */
+.spinner {
+  width: 20px;
+  height: 20px;
+  animation: rotate 1s linear infinite;
+}
+
+.spinner .path {
+  stroke: white;
+  stroke-linecap: round;
+  animation: dash 1.5s ease-in-out infinite;
+}
+
+@keyframes rotate {
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes dash {
+  0% {
+    stroke-dasharray: 1, 150;
+    stroke-dashoffset: 0;
+  }
+  50% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -35;
+  }
+  100% {
+    stroke-dasharray: 90, 150;
+    stroke-dashoffset: -124;
+  }
+}
+
+/* Validation States */
+input:invalid:not(:placeholder-shown),
+select:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+  border-color: #dc2626;
+}
+
+input:valid:not(:placeholder-shown),
+select:valid,
+textarea:valid:not(:placeholder-shown) {
+  border-color: #10b981;
+}
+
+/* Success Modal */
+.success-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.success-content {
+  background: var(--color-background);
+  border-radius: 16px;
+  padding: 48px;
+  max-width: 500px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.success-icon {
+  margin-bottom: 24px;
+  animation: scaleIn 0.3s ease;
+}
+
+@keyframes scaleIn {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.success-content h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-accent);
+  margin: 0 0 16px 0;
+  letter-spacing: -0.5px;
+}
+
+.success-content p {
+  font-size: 16px;
+  color: var(--color-text-muted);
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+  letter-spacing: -0.3px;
+}
+
+.reference-number {
+  font-size: 15px;
+  color: var(--color-text-primary);
+  font-weight: 600;
+  margin-top: 24px !important;
+  padding: 12px;
+  background: var(--color-background-subtle);
+  border-radius: 8px;
+}
+
+.reference-number strong {
+  color: var(--color-interactive);
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+}
+
+.btn-close-modal {
+  margin-top: 32px;
+  background: var(--color-interactive);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: -0.3px;
+}
+
+.btn-close-modal:hover {
+  background: var(--color-interactive-hover);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT (TABLET & MOBILE)
+   ========================================= */
+
+@media (max-width: 900px) {
+  /* Switch grid to 1 column (Stacked) */
+  .quote-layout-grid {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Make image banner-style at the top */
+  .quote-sidebar {
+    height: 250px; /* Fixed height for mobile banner */
+    width: 100%;
+    order: -1; /* Ensures image is on top */
+  }
+
+  .quote-content {
+    padding: 32px 24px;
+  }
+
+  .request-quote-header {
+    text-align: center; /* Center header on mobile */
+  }
+}
+
+@media (max-width: 600px) {
+  .request-quote-container {
+  }
+  
+  .quote-content {
+    padding: 24px 16px;
+  }
+
+  .page-title {
+    font-size: 28px;
+  }
+
+  .quote-sidebar {
+    height: 200px; /* Slightly shorter banner on small phones */
+  }
+  
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

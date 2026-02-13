@@ -1,0 +1,347 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "b2b_promo_section_rJbDG9": {
+      "type": "b2b-promo-section",
+      "blocks": {
+        "promo_card_XyzXg6": {
+          "type": "promo_card",
+          "settings": {
+            "card_style": "dark",
+            "label": "VOLUME PRICING",
+            "title": "Save up to 35% on bulk orders",
+            "text": "Access tiered pricing on orders of 10+ units. Deeper discounts available for 50+ and 100+ quantities. Contact our sales team for enterprise pricing.",
+            "link_text": "View pricing tiers",
+            "link_url": "/pages/volume-pricing",
+            "image": "shopify://shop_images/1072113-forest-gum-26-mailer-boxes-close-up-3-x-2.avif"
+          }
+        },
+        "promo_card_XrC7bY": {
+          "type": "promo_card",
+          "settings": {
+            "card_style": "sage",
+            "label": "TECHNICAL SUPPORT",
+            "title": "Free technical documentation",
+            "text": "Access CAD models, installation guides, wiring diagrams, and datasheets for all products. Our engineering team provides application support.",
+            "link_text": "Download resources",
+            "link_url": "/pages/technical-resources",
+            "image": "shopify://shop_images/329860-packhelp-02-03-11-2022-24734-1.avif"
+          }
+        },
+        "promo_card_yBKx4G": {
+          "type": "promo_card",
+          "settings": {
+            "card_style": "light",
+            "label": "FAST DELIVERY",
+            "title": "Stock items ship in 24-48 hours",
+            "text": "Over 80% of our catalog is in stock and ready to ship. Track your order in real-time and get delivery updates via email and SMS.",
+            "link_text": "Learn more",
+            "link_url": "/pages/shipping-info",
+            "image": "shopify://shop_images/831252-photo-placeholder.avif"
+          }
+        }
+      },
+      "block_order": [
+        "promo_card_XyzXg6",
+        "promo_card_XrC7bY",
+        "promo_card_yBKx4G"
+      ],
+      "name": "B2B Promotional Section",
+      "settings": {
+        "heading": "Industrial equipment solutions for your operations",
+        "subheading": "Request quotes, access volume pricing, and get technical support from certified suppliers",
+        "button_primary_text": "Browse catalog",
+        "button_primary_link": "/collections/all",
+        "button_secondary_text": "Request quote",
+        "button_secondary_link": "/pages/request-quote",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "collection_carousel_TQtbez": {
+      "type": "collection-carousel",
+      "blocks": {
+        "collection_exrjJL": {
+          "type": "collection",
+          "settings": {
+            "collection": "automation-controls",
+            "custom_image": "shopify://shop_images/1.png",
+            "custom_title": ""
+          }
+        },
+        "collection_aBjaYY": {
+          "type": "collection",
+          "settings": {
+            "collection": "bearings-power-transmission",
+            "custom_image": "shopify://shop_images/2.png",
+            "custom_title": ""
+          }
+        },
+        "collection_Q7aRpX": {
+          "type": "collection",
+          "settings": {
+            "collection": "motors-drives",
+            "custom_image": "shopify://shop_images/3.png",
+            "custom_title": ""
+          }
+        },
+        "collection_LKeD83": {
+          "type": "collection",
+          "settings": {
+            "collection": "motors-drives",
+            "custom_image": "shopify://shop_images/3.png",
+            "custom_title": ""
+          }
+        },
+        "collection_UBBzbY": {
+          "type": "collection",
+          "settings": {
+            "collection": "pneumatics-hydraulics",
+            "custom_image": "shopify://shop_images/AUTOMATION_AND_CONTROL_2.png",
+            "custom_title": ""
+          }
+        },
+        "collection_yJppT9": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "custom_title": ""
+          }
+        }
+      },
+      "block_order": [
+        "collection_exrjJL",
+        "collection_aBjaYY",
+        "collection_Q7aRpX",
+        "collection_LKeD83",
+        "collection_UBBzbY",
+        "collection_yJppT9"
+      ],
+      "name": "Collection Carousel",
+      "settings": {
+        "heading": "Shop by Category",
+        "section_padding_top": 80,
+        "section_padding_bottom": 80
+      }
+    },
+    "certifications_badge_bar_TEy4ah": {
+      "type": "certifications-badge-bar",
+      "blocks": {
+        "certification_AbWxpE": {
+          "type": "certification",
+          "settings": {
+            "cert_name": "ISO 9001",
+            "show_name": true,
+            "cert_id": "2015",
+            "cert_description": ""
+          }
+        },
+        "certification_DrbCRf": {
+          "type": "certification",
+          "settings": {
+            "cert_name": "UL Listed",
+            "show_name": true,
+            "cert_id": "Certified",
+            "cert_description": ""
+          }
+        },
+        "certification_d6Ey3H": {
+          "type": "certification",
+          "settings": {
+            "cert_name": "CE Marked",
+            "show_name": true,
+            "cert_id": "EU Compliant",
+            "cert_description": ""
+          }
+        },
+        "certification_L8NQXL": {
+          "type": "certification",
+          "settings": {
+            "cert_name": "OSHA",
+            "show_name": true,
+            "cert_id": "Compliant",
+            "cert_description": ""
+          }
+        }
+      },
+      "block_order": [
+        "certification_AbWxpE",
+        "certification_DrbCRf",
+        "certification_d6Ey3H",
+        "certification_L8NQXL"
+      ],
+      "name": "Certifications Badge Bar",
+      "settings": {
+        "show_title": true,
+        "title": "Certified & Compliant"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "frontpage",
+        "products_to_show": 8,
+        "title": "Featured products",
+        "heading_size": "h2",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 4,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "adapt",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "none",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
+      }
+    },
+    "stats_counter_zLt6RM": {
+      "type": "stats-counter",
+      "blocks": {
+        "stat_CphfYR": {
+          "type": "stat",
+          "settings": {
+            "icon_svg": "",
+            "prefix": "",
+            "number": 25,
+            "suffix": "+",
+            "animation_duration": 2.5,
+            "label": "Years in Business",
+            "sublabel": ""
+          }
+        },
+        "stat_Vf3CGi": {
+          "type": "stat",
+          "settings": {
+            "icon_svg": "",
+            "prefix": "",
+            "number": 10000,
+            "suffix": "+",
+            "animation_duration": 3,
+            "label": "Active Clients",
+            "sublabel": ""
+          }
+        },
+        "stat_kgEw6K": {
+          "type": "stat",
+          "settings": {
+            "icon_svg": "",
+            "prefix": "",
+            "number": 50000,
+            "suffix": "+",
+            "animation_duration": 3,
+            "label": "SKUs Available",
+            "sublabel": ""
+          }
+        },
+        "stat_wTdXkx": {
+          "type": "stat",
+          "settings": {
+            "icon_svg": "",
+            "prefix": "",
+            "number": 99.8,
+            "suffix": "%",
+            "animation_duration": 2,
+            "label": "On-Time Delivery",
+            "sublabel": ""
+          }
+        }
+      },
+      "block_order": [
+        "stat_CphfYR",
+        "stat_Vf3CGi",
+        "stat_kgEw6K",
+        "stat_wTdXkx"
+      ],
+      "name": "Stats Counter",
+      "settings": {
+        "show_title": true,
+        "title": "By The Numbers"
+      }
+    },
+    "customer_stories_FRWFAq": {
+      "type": "customer-stories",
+      "blocks": {
+        "story_gG9Gyp": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/c4_4c020abe-d515-4a45-9037-3f58b036fadd_1440x_1.webp",
+            "company_name": "Precision Automation Inc.",
+            "testimonial_text": "<p>IndustrialSupply Direct transformed our procurement process. Their technical team helped us source the exact VFDs and servo motors we needed for our CNC retrofits. Lead times were 40% faster than our previous supplier, and their volume pricing saved us $47K on our annual automation components budget.</p>",
+            "testimonial_author": "Michael Torres",
+            "testimonial_role": "Director of Engineering, Precision Automation Inc."
+          }
+        },
+        "story_GmbrgC": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/QD-BUSHING.png",
+            "company_name": "Global Logistics Solutions",
+            "testimonial_text": "<p>We operate 12 distribution centers across North America. When we needed to upgrade our conveyor systems and safety equipment, IndustrialSupply Direct provided comprehensive quotes within 24 hours and coordinated delivery to all locations. Their gated pricing portal made budgeting transparent, and their certified safety equipment met all our compliance requirements.</p>",
+            "testimonial_author": "Sarah Chen",
+            "testimonial_role": "VP of Operations, Global Logistics Solutions"
+          }
+        },
+        "story_9CVMcx": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/831252-photo-placeholder.avif",
+            "company_name": "AeroTech Manufacturing",
+            "testimonial_text": "<p>As an aerospace supplier, we have zero tolerance for component failure. IndustrialSupply Direct consistently delivers certified bearings, pneumatic components, and control systems with full documentation and traceability. Their technical datasheets and CAD models integrate seamlessly into our engineering workflows. Five years as our primary supplier and not a single quality issue.</p>",
+            "testimonial_author": "James Richardson",
+            "testimonial_role": "Procurement Manager & Quality Lead, AeroTech Manufacturing"
+          }
+        },
+        "story_x7xqmJ": {
+          "type": "story",
+          "settings": {
+            "image": "shopify://shop_images/71W-VOJe5OL._SL500.jpg",
+            "company_name": "Industrial HVAC Systems Co.",
+            "testimonial_text": "<p>Speed matters in commercial HVAC. When a client's cooling system fails, we need parts immediately. IndustrialSupply Direct's quote system and tiered pricing let us stock critical pumps, valves, and motors without tying up capital. Their MOQ flexibility means we can order exactly what we need. Response time on custom orders has cut our project delays by 60%.</p>",
+            "testimonial_author": "David Kumar",
+            "testimonial_role": "Operations Director, Industrial HVAC Systems Co."
+          }
+        }
+      },
+      "block_order": [
+        "story_gG9Gyp",
+        "story_GmbrgC",
+        "story_9CVMcx",
+        "story_x7xqmJ"
+      ],
+      "name": "Customer Stories",
+      "settings": {
+        "heading": "Our customer stories",
+        "cta_text": "See all case studies",
+        "cta_url": "",
+        "section_padding_top": 80,
+        "section_padding_bottom": 80
+      }
+    }
+  },
+  "order": [
+    "b2b_promo_section_rJbDG9",
+    "collection_carousel_TQtbez",
+    "certifications_badge_bar_TEy4ah",
+    "featured_collection",
+    "stats_counter_zLt6RM",
+    "customer_stories_FRWFAq"
+  ]
+}
